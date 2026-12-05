@@ -1,35 +1,34 @@
+import { Sun, Moon } from "lucide-react";
+import { useTheme } from "@/contexts/ThemeContext";
+import { cn } from "@/lib/utils";
 
-import React from 'react';
-import { Button } from '@/components/ui/button';
-import { Sun, Moon } from 'lucide-react';
-import { useTheme } from '@/contexts/ThemeContext';
-
-const ThemeToggle = () => {
+const ThemeToggle = ({ className }: { className?: string }) => {
   const { isDark, toggleTheme } = useTheme();
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
+      type="button"
       onClick={toggleTheme}
-      className={`relative w-12 h-12 rounded-2xl transition-all duration-300 hover:scale-105 ${
-        isDark 
-          ? 'glass-card hover:shadow-accent/20' 
-          : 'bg-white/80 border border-gray-200 hover:bg-white hover:shadow-lg hover:shadow-primary/10'
-      }`}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className={cn(
+        "relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-black/10 bg-black/[0.04] text-foreground/80 transition-all hover:bg-black/[0.08] hover:text-foreground dark:border-white/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.12]",
+        className,
+      )}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      <Sun 
-        className={`h-5 w-5 transition-all duration-500 ${
-          isDark ? 'rotate-90 scale-0' : 'rotate-0 scale-100'
-        } ${isDark ? 'text-yellow-400' : 'text-orange-500'}`} 
+      <Sun
+        className={cn(
+          "h-3.5 w-3.5 transition-all duration-300",
+          isDark ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100",
+        )}
       />
-      <Moon 
-        className={`absolute h-5 w-5 transition-all duration-500 ${
-          isDark ? 'rotate-0 scale-100' : '-rotate-90 scale-0'
-        } ${isDark ? 'text-blue-300' : 'text-blue-600'}`} 
+      <Moon
+        className={cn(
+          "absolute h-3.5 w-3.5 transition-all duration-300",
+          isDark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0",
+        )}
       />
-    </Button>
+    </button>
   );
 };
 
